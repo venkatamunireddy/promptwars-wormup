@@ -1,0 +1,16 @@
+{
+  "name": "nexusai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "NexusAI — Gemini-Powered Universal Intelligence Bridge",
+  "scripts": {
+    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "dev:frontend": "cd frontend && npm run dev",
+    "dev:backend": "cd backend && npx tsx watch src/server.ts",
+    "build": "cd frontend && npm run build",
+    "install:all": "cd backend && npm install && cd ../frontend && npm install"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  }
+}

@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="NexusAI — Gemini-Powered Universal Intelligence Bridge. Transform unstructured real-world inputs into structured, validated action plans." />
+  <meta name="theme-color" content="#0a0e1a" />
+  <title>NexusAI — Universal Intelligence Bridge</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/src/styles/index.css" />
+  <link rel="stylesheet" href="/src/styles/components.css" />
+  <link rel="stylesheet" href="/src/styles/animations.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Animated Background -->
+    <div class="bg-grid"></div>
+    <div class="bg-gradient-orb bg-orb-1"></div>
+    <div class="bg-gradient-orb bg-orb-2"></div>
+    <div class="bg-gradient-orb bg-orb-3"></div>
+
+    <!-- Header -->
+    <header id="app-header" class="app-header">
+      <div class="header-left">
+        <div class="logo-mark">
+          <svg viewBox="0 0 40 40" class="logo-icon">
+            <defs>
+              <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#6366f1"/>
+                <stop offset="50%" style="stop-color:#8b5cf6"/>
+                <stop offset="100%" style="stop-color:#06b6d4"/>
+              </linearGradient>
+            </defs>
+            <path d="M20 2L4 12v16l16 10 16-10V12L20 2z" fill="none" stroke="url(#logoGrad)" stroke-width="2"/>
+            <path d="M20 8l-10 6v12l10 6 10-6V14L20 8z" fill="url(#logoGrad)" opacity="0.15"/>
+            <circle cx="20" cy="20" r="5" fill="url(#logoGrad)"/>
+            <path d="M20 15v10M15 20h10" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <h1>Nexus<span class="logo-accent">AI</span></h1>
+          <p class="logo-subtitle">Universal Intelligence Bridge</p>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="status-indicator">
+          <span class="status-dot"></span>
+          <span class="status-text">All Systems Operational</span>
+        </div>
+        <div class="header-user">
+          <div class="avatar">
+            <span>DA</span>
+          </div>
+          <span class="user-role-badge">ADMIN</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Hero Section -->
+      <section id="hero-section" class="hero-section">
+        <div class="hero-text">
+          <h2 class="hero-title fade-up">
+            Transform <span class="gradient-text">Human Chaos</span><br/>
+            Into <span class="gradient-text">Life-Saving Action</span>
+          </h2>
+          <p class="hero-description fade-up delay-1">
+            Upload voice recordings, blurry photos, messy documents, or raw data feeds. 
+            NexusAI processes everything through Gemini 1.5 Pro and delivers structured, 
+            validated action plans in under 4 seconds.
+          </p>
+        </div>
+        <div class="service-badges fade-up delay-2">
+          <span class="service-badge"><i class="badge-icon">🧠</i> Gemini 1.5 Pro</span>
+          <span class="service-badge"><i class="badge-icon">🏥</i> FHIR Healthcare</span>
+          <span class="service-badge"><i class="badge-icon">📊</i> BigQuery Analytics</span>
+          <span class="service-badge"><i class="badge-icon">🗺️</i> Maps Routing</span>
+          <span class="service-badge"><i class="badge-icon">🛡️</i> Cloud Armor</span>
+          <span class="service-badge"><i class="badge-icon">🔒</i> DLP Privacy</span>
+        </div>
+      </section>
+
+      <!-- Flow Selector -->
+      <section id="flow-selector" class="section">
+        <h3 class="section-title fade-up">Select Intelligence Flow</h3>
+        <div class="flow-cards">
+          <button class="flow-card active" data-flow="medical" id="flow-medical">
+            <div class="flow-icon">🏥</div>
+            <div class="flow-card-content">
+              <h4>Medical Emergency</h4>
+              <p>Voice symptoms + prescription photos → FHIR records → ER triage</p>
+            </div>
+            <div class="flow-card-glow"></div>
+          </button>
+          <button class="flow-card" data-flow="disaster" id="flow-disaster">
+            <div class="flow-icon">🌪️</div>
+            <div class="flow-card-content">
+              <h4>Disaster Response</h4>
+              <p>News feeds + weather data → Resource deployment → Field routing</p>
+            </div>
+            <div class="flow-card-glow"></div>
+          </button>
+          <button class="flow-card" data-flow="civic" id="flow-civic">
+            <div class="flow-icon">🏛️</div>
+            <div class="flow-card-content">
+              <h4>Civic Intelligence</h4>
+              <p>Documents + complaints → Grievance extraction → Department routing</p>
+            </div>
+            <div class="flow-card-glow"></div>
+          </button>
+        </div>
+      </section>
+
+      <!-- Upload Zone -->
+      <section id="upload-section" class="section">
+        <h3 class="section-title fade-up">Input — Multimodal Data</h3>
+        <div class="upload-grid">
+          <!-- Text Input -->
+          <div class="upload-panel" id="text-panel">
+            <div class="panel-header">
+              <span class="panel-icon">📝</span>
+              <span>Text / JSON / Free-form</span>
+            </div>
+            <textarea id="text-input" class="text-input" 
+              placeholder="Paste raw text, news feeds, JSON data, complaints, or describe symptoms..."></textarea>
+            <div class="char-count"><span id="char-count">0</span> characters</div>
+          </div>
+
+          <!-- File Upload -->
+          <div class="upload-panel" id="file-panel">
+            <div class="panel-header">
+              <span class="panel-icon">📎</span>
+              <span>Images / Documents</span>
+            </div>
+            <div class="drop-zone" id="drop-zone">
+              <div class="drop-zone-content">
+                <svg class="drop-icon" viewBox="0 0 48 48" fill="none">
+                  <path d="M24 4v28M14 22l10 10 10-10" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M40 32v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                </svg>
+                <p class="drop-text">Drag & drop images or documents</p>
+                <p class="drop-subtext">or click to browse • PNG, JPG, PDF, TIFF</p>
+              </div>
+              <input type="file" id="file-input" multiple accept="image/*,.pdf,.tiff" />
+            </div>
+            <div id="file-preview" class="file-preview"></div>
+          </div>
+
+          <!-- Voice Input -->
+          <div class="upload-panel" id="voice-panel">
+            <div class="panel-header">
+              <span class="panel-icon">🎙️</span>
+              <span>Voice Recording</span>
+            </div>
+            <div class="voice-zone">
+              <button id="record-btn" class="record-btn">
+                <div class="record-btn-inner">
+                  <svg viewBox="0 0 24 24" class="mic-icon">
+                    <path d="M12 1a3 3 0 00-3 3v8a3 3 0 006 0V4a3 3 0 00-3-3z" fill="currentColor"/>
+                    <path d="M19 10v2a7 7 0 01-14 0v-2" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>
+                    <line x1="12" y1="19" x2="12" y2="23" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    <line x1="8" y1="23" x2="16" y2="23" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                  </svg>
+                </div>
+                <div class="record-rings">
+                  <div class="ring ring-1"></div>
+                  <div class="ring ring-2"></div>
+                  <div class="ring ring-3"></div>
+                </div>
+              </button>
+              <div id="voice-status" class="voice-status">Click to start recording</div>
+              <div id="voice-timer" class="voice-timer" style="display:none">00:00</div>
+              <canvas id="voice-visualizer" class="voice-visualizer" style="display:none"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Process Button -->
+        <div class="process-section">
+          <button id="process-btn" class="process-btn">
+            <span class="process-btn-text">⚡ Process with NexusAI</span>
+            <div class="process-btn-shimmer"></div>
+          </button>
+          <p class="process-hint">Powered by Gemini 1.5 Pro • Cloud Functions • BigQuery • Vertex AI</p>
+        </div>
+      </section>
+
+      <!-- Processing Indicator -->
+      <section id="processing-section" class="section" style="display:none">
+        <div class="processing-container">
+          <div class="processing-spinner">
+            <svg viewBox="0 0 100 100" class="spinner-svg">
+              <circle cx="50" cy="50" r="42" fill="none" stroke="url(#logoGrad)" stroke-width="3" stroke-dasharray="66 198" class="spinner-circle"/>
+            </svg>
+            <div class="spinner-core">
+              <span class="spinner-icon">⚡</span>
+            </div>
+          </div>
+          <h3 class="processing-title">Processing Intelligence Pipeline</h3>
+          <div id="processing-steps" class="processing-steps"></div>
+        </div>
+      </section>
+
+      <!-- Results Section -->
+      <section id="results-section" class="section" style="display:none">
+        <!-- Timing Banner -->
+        <div id="timing-banner" class="timing-banner">
+          <div class="timing-icon">⚡</div>
+          <div class="timing-content">
+            <span class="timing-label">Total Pipeline Processing Time</span>
+            <span id="timing-value" class="timing-value">—</span>
+          </div>
+        </div>
+
+        <!-- Triage Card -->
+        <div id="triage-card" class="triage-card"></div>
+
+        <!-- Results Grid -->
+        <div class="results-grid">
+          <!-- Action Plan -->
+          <div class="result-panel" id="action-plan-panel">
+            <div class="result-panel-header">
+              <h4>📋 Structured Action Plan</h4>
+              <button class="copy-btn" data-target="action-plan-content">Copy JSON</button>
+            </div>
+            <div id="action-plan-content" class="result-content"></div>
+          </div>
+
+          <!-- Routing -->
+          <div class="result-panel" id="routing-panel">
+            <div class="result-panel-header">
+              <h4>🗺️ Alert Routing</h4>
+            </div>
+            <div id="routing-content" class="result-content"></div>
+          </div>
+
+          <!-- FHIR Record (Medical only) -->
+          <div class="result-panel" id="fhir-panel" style="display:none">
+            <div class="result-panel-header">
+              <h4>🏥 FHIR Clinical Record</h4>
+              <span class="fhir-badge">HL7 FHIR R4</span>
+            </div>
+            <div id="fhir-content" class="result-content"></div>
+          </div>
+        </div>
+
+        <!-- Audit Trail -->
+        <div class="result-panel full-width" id="audit-panel">
+          <div class="result-panel-header">
+            <h4>🔍 Complete Audit Trail</h4>
+            <span class="audit-tag">BigQuery Logged</span>
+          </div>
+          <div id="audit-timeline" class="audit-timeline"></div>
+        </div>
+      </section>
+
+      <!-- Analytics Dashboard -->
+      <section id="analytics-section" class="section">
+        <h3 class="section-title fade-up">📊 Analytics Dashboard</h3>
+        <div id="analytics-dashboard" class="analytics-grid"></div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <div class="footer-content">
+        <span>NexusAI v1.0 • Powered by Google Cloud</span>
+        <span class="footer-services">Gemini • Cloud Functions • BigQuery • Vertex AI • FHIR • Maps • Cloud Armor • DLP</span>
+      </div>
+    </footer>
+  </div>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
